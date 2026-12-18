@@ -161,10 +161,11 @@ Checked against this standard on 2026-12-18.
 
 - **Name:** `2048-solver` / 2048 Solver everywhere.
 - **Stack and deploy:** React + TypeScript + Vite, Vitest, `deploy.yml`.
+- **Design:** Cardstock & Forest via `src/design/`. The tile ramp runs from cardstock through moss to forest-deep, with ink and a cardstock ring from 2048 on. The spark is the bar for the move the AI picks.
+- **Favicon:** `public/favicon.svg`, redrawn to section 3.
+- **Demo GIF:** `docs/demo.gif` shows the AI playing past 2048 with its move values.
+- **README:** follows the section 5 template.
 
 **To do**
 
-- [ ] **Design:** not yet on Cardstock & Forest. It uses Bricolage Grotesque and Inter Tight with its own palette. There is no `src/design/` folder and the app is not wrapped in `<Paper>`.
-- [ ] **Favicon:** `public/favicon.svg` exists; redraw it to section 3.
-- [ ] **Demo GIF:** none. Add `docs/demo.gif`.
-- [ ] **README:** sections are How it plays / How it scores a board / Development. Rename to Usage / Implementation / Development and add the header.
+- Nothing outstanding.

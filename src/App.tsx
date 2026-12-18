@@ -6,6 +6,7 @@ import { useSolver } from './game/useSolver';
 import Board from './components/Board';
 import Thinking from './components/Thinking';
 import History from './components/History';
+import { Button, Paper } from './design';
 
 const SPEEDS = [
   { label: 'Slow', ms: 450 },
@@ -121,9 +122,10 @@ export default function App() {
   const current = analysis?.of === game ? analysis.a : null;
 
   return (
-    <>
+    <Paper>
       <header className="bar">
         <div>
+          <p className="label"><span className="label__mark" />Expectimax search</p>
           <h1>2048 Solver</h1>
           <p className="sub">
             An expectimax search that plays 2048. Before each move it looks a few moves ahead, averages over every tile
@@ -144,18 +146,18 @@ export default function App() {
           <Board tiles={game.tiles} ghosts={game.ghosts} over={game.over} onSwipe={swipe} fast={SPEEDS[speed].ms < 60 && auto} />
 
           <div className="controls">
-            <button type="button" className={`btn${auto ? '' : ' btn--primary'}`} onClick={() => setAuto((a) => !a)}>
+            <Button type="button" variant={auto ? 'secondary' : 'primary'} onClick={() => setAuto((a) => !a)}>
               {auto ? 'Pause the AI' : 'Let the AI play'}
-            </button>
-            <button
+            </Button>
+            <Button
               type="button"
-              className="btn"
+              variant="secondary"
               disabled={auto || !current || current.best === null}
               onClick={() => current?.best != null && play(current.best)}
             >
               One AI move
-            </button>
-            <button type="button" className="btn" onClick={restart}>New game</button>
+            </Button>
+            <Button type="button" variant="secondary" onClick={restart}>New game</Button>
           </div>
 
           <div className="controls">
@@ -196,7 +198,7 @@ export default function App() {
           </div>
         </aside>
       </main>
-    </>
+    </Paper>
   );
 }
 
