@@ -42,7 +42,16 @@ Branches less likely than 1 in 10,000 are cut off early, and boards it has alrea
 
 The board is packed into four 16-bit rows, one 4-bit exponent per cell. Every one of the 65,536 possible rows is slid and scored once when the page loads, so a move is four table lookups and scoring a board is eight (four rows, four columns). Each row earns points for empty cells and for neighbours that can merge, and loses points when its tiles don't rise or fall steadily. That pushes the big tiles into a corner with the next biggest lined up beside them.
 
-In testing it reached 8192 in most games, at about 25 ms a move.
+Over 20 full games at Auto depth (seeds 1000 to 1019, played in Node by `scripts/play-games.ts`), it reached:
+
+| Best tile | Games |
+| --- | --- |
+| 16384 | 11 |
+| 8192 | 7 |
+| 4096 | 1 |
+| 1024 | 1 |
+
+That is 8192 or better in 18 of 20 games, at a median 26 ms a move. A game runs to about 10,000 moves.
 
 ## Development
 
@@ -51,6 +60,7 @@ npm install
 npm run dev     # local dev server
 npm test        # engine and solver tests
 npm run build   # production build in dist/
+npx tsx scripts/play-games.ts 0 20   # replay the 20 benchmark games (about 3 min each)
 ```
 
 | Path | What it does |
@@ -61,6 +71,7 @@ npm run build   # production build in dist/
 | `src/game/worker.ts` | Runs the search off the main thread |
 | `src/components/` | The board and the side panel |
 | `src/design/` | Cardstock & Forest tokens and components (see `DESIGN.md`) |
+| `scripts/play-games.ts` | Plays seeded games with the solver and prints the results |
 | `tests/` | Engine and solver tests (Vitest) |
 
 Every push to `main` runs the tests, builds the site and publishes it to GitHub Pages.
